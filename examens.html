@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gérez et suivez vos dates d'examens avec Study Planner.">
+  <title>Examens - Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="examens.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">Study Planner</a>
+    <ul>
+      <li><a href="matieres.html">Matières</a></li>
+      <li><a href="taches.html">Tâches</a></li>
+      <li><a href="examens.html" class="active">Examens</a></li>
+    </ul>
+  </nav>
+
+  <main class="exam-page">
+    <section class="exam-hero">
+      <div>
+        <span class="eyebrow">ORGANISATION ACADÉMIQUE</span>
+        <h1>Gestion des examens</h1>
+        <p>Planifiez vos examens et gardez toutes vos échéances importantes sous contrôle.</p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">▣</div>
+    </section>
+
+    <section class="exam-stats" aria-label="Résumé des examens">
+      <article class="stat-card"><span class="stat-icon upcoming-icon">◷</span><div><span class="stat-label">À venir</span><strong id="count-upcoming">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon today-icon">◎</span><div><span class="stat-label">Aujourd'hui</span><strong id="count-today">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon past-icon">✓</span><div><span class="stat-label">Terminés</span><strong id="count-past">0</strong></div></article>
+    </section>
+
+    <section class="exam-panel">
+      <div class="section-heading">
+        <div><span class="eyebrow">NOUVELLE ÉCHÉANCE</span><h2 id="form-title">Ajouter un examen</h2></div>
+        <span class="required-note">* Champs obligatoires</span>
+      </div>
+
+      <form id="form-examen" class="exam-form">
+        <input type="hidden" id="exam-id">
+        <div class="field field-wide">
+          <label for="nom-examen">Nom de l'examen *</label>
+          <input type="text" id="nom-examen" maxlength="80" placeholder="Ex. : Examen final - Python" required>
+        </div>
+        <div class="field">
+          <label for="matiere-examen">Matière *</label>
+          <select id="matiere-examen" required>
+            <option value="">Choisir une matière</option>
+          </select>
+          <small id="matiere-hint" class="field-hint">Les matières ajoutées dans la page Matières apparaîtront ici.</small>
+        </div>
+        <div class="field">
+          <label for="date-examen">Date *</label>
+          <input type="date" id="date-examen" required>
+        </div>
+        <div class="field">
+          <label for="heure-examen">Heure</label>
+          <input type="time" id="heure-examen">
+        </div>
+        <div class="field field-wide">
+          <label for="notes-examen">Notes (optionnel)</label>
+          <textarea id="notes-examen" rows="2" maxlength="250" placeholder="Salle, chapitre à réviser, remarques..."></textarea>
+        </div>
+        <div class="form-actions field-wide">
+          <button type="submit" id="submit-examen">+ Ajouter l'examen</button>
+          <button type="button" id="cancel-edit" class="btn-secondary" hidden>Annuler</button>
+        </div>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="exam-list-section">
+      <div class="section-heading list-heading">
+        <div><span class="eyebrow">VOTRE PLANNING</span><h2>Mes examens</h2></div>
+        <span id="total-exams" class="total-pill">0 examen</span>
+      </div>
+      <div class="list-tools">
+        <label class="search-box" for="search-exam"><span aria-hidden="true">⌕</span><input type="search" id="search-exam" placeholder="Rechercher un examen..."></label>
+        <select id="filter-exam" aria-label="Filtrer les examens">
+          <option value="all">Tous les examens</option>
+          <option value="upcoming">À venir</option>
+          <option value="today">Aujourd'hui</option>
+          <option value="past">Terminés</option>
+        </select>
+      </div>
+      <div id="liste-examens" class="exam-list" aria-live="polite"></div>
+    </section>
+    <footer class="exam-footer">Study Planner <span>•</span> Organisez vos objectifs, réussissez vos examens.</footer>
+  </main>
+
+  <script src="examens.js"></script>
+</body>
+</html>
