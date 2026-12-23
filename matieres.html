@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Matières - Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">Study Planner</a>
+    <ul>
+      <li><a href="matieres.html" class="active">Matières</a></li>
+      <li><a href="taches.html">Tâches</a></li>
+      <li><a href="examens.html">Examens</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Gestion des matières</h1>
+
+    <!-- Formulaire d'ajout d'une matière (STUDY-11) -->
+    <form id="form-matiere">
+      <div>
+        <label for="nom-matiere">Nom de la matière *</label>
+        <input type="text" id="nom-matiere" placeholder="Ex : Big Data, Python, Agile..." required>
+      </div>
+      <div>
+        <label for="coef-matiere">Coefficient (optionnel)</label>
+        <input type="number" id="coef-matiere" min="1" placeholder="Ex : 2">
+      </div>
+      <button type="submit">+ Ajouter la matière</button>
+    </form>
+
+    <!-- Liste des matières enregistrées -->
+    <h2>Mes matières</h2>
+    <ul id="liste-matieres" class="liste-matieres"></ul>
+  </div>
+
+  <script src="matieres.js"></script>
+</body>
+</html>
